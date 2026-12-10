@@ -15,6 +15,8 @@ Pendiente: identidad legal y registros civiles, sistemas de identidad legal y qu
 
 ## Ciclo de vida de la identidad digital
 
+{% include diagramas/ciclo-vida.html %}
+
 Pendiente: comprobación e inscripción, emisión de credenciales, autenticación y uso transaccional, y gestión y mantenimiento.
 
 ## Modelos de gestión y tecnologías habilitantes

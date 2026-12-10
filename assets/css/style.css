@@ -21,6 +21,11 @@
   --warn-bg: #fdeceb;
   --shadow: 0 6px 24px rgba(11, 92, 115, 0.10);
   --radius: 14px;
+  /* colores de la matriz DAFO */
+  --q-f: #178a58;
+  --q-d: #b86e00;
+  --q-o: #0b6a8a;
+  --q-a: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -38,6 +43,10 @@
     --warn: #ff8a80;
     --warn-bg: #321a19;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    --q-f: #4cc790;
+    --q-d: #f2b84b;
+    --q-o: #6ccbea;
+    --q-a: #ff8a80;
   }
 }
 
@@ -327,6 +336,178 @@ a:hover { text-decoration-thickness: 2px; }
 .pager a:hover { border-color: var(--accent); box-shadow: var(--shadow); }
 .pager a span { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .pager-next { margin-left: auto; text-align: right; }
+
+/* ── Diagramas ──────────────────────────────────────────────
+   Cada diagrama vive en _includes/diagramas/ y se inserta en una
+   página con:  {% include diagramas/nombre.html %}
+   ───────────────────────────────────────────────────────────── */
+.dg {
+  margin: 2rem 0;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.dg figcaption { margin-top: 1rem; font-size: 0.88rem; color: var(--muted); }
+.dg h4 { margin: 0; font-size: 1rem; line-height: 1.3; }
+.dg ol, .dg ul { list-style: none; padding: 0; margin: 0; }
+.dg li { margin: 0; }
+
+/* Ciclo de vida */
+.dg .ciclo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+.dg .ciclo li {
+  position: relative;
+  padding: 0.9rem 0.85rem 1rem;
+  background: var(--surface-2);
+  border-radius: 12px;
+}
+.dg .ciclo li:not(:last-child)::after {
+  content: "›";
+  position: absolute;
+  right: -0.85rem;
+  top: 1.1rem;
+  width: 0.8rem;
+  text-align: center;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--accent);
+}
+.dg .ciclo-n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.dg .ciclo p { margin: 0.4rem 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+.dg .ciclo-loop {
+  margin-top: 1rem;
+  padding: 0.55rem 1rem;
+  border: 1.5px dashed var(--accent);
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* Cinco nodos (SVG en línea) */
+.dg-svg { display: block; width: 100%; height: auto; }
+.dg-svg .ring { fill: none; stroke: var(--border); stroke-width: 2; }
+.dg-svg .poly { fill: var(--accent); fill-opacity: 0.06; stroke: var(--accent); stroke-opacity: 0.35; stroke-width: 2; }
+.dg-svg .link line { stroke: var(--accent); stroke-opacity: 0.55; stroke-width: 2; }
+.dg-svg .hub { fill: var(--brand); }
+.dg-svg .hub-t { fill: #fff; font: 700 22px system-ui, "Segoe UI", Roboto, Arial, sans-serif; text-anchor: middle; }
+.dg-svg .box { fill: var(--surface-2); stroke: var(--accent); stroke-width: 2; }
+.dg-svg .lbl { fill: var(--text); font: 600 22px system-ui, "Segoe UI", Roboto, Arial, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.dg-svg .badge { fill: var(--brand); stroke: var(--surface); stroke-width: 3; }
+.dg-svg .num { fill: #fff; font: 700 15px system-ui, "Segoe UI", Roboto, Arial, sans-serif; text-anchor: middle; dominant-baseline: central; }
+
+/* Gobernanza en tres niveles */
+.dg .gob { display: grid; gap: 0.8rem; }
+.dg .gob-nivel {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.dg .gob-head { display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; padding: 1rem; color: #fff; }
+.dg .gob-estrategica .gob-head { background: #07465a; }
+.dg .gob-rectora .gob-head { background: #0b5c73; }
+.dg .gob-ejecutora .gob-head { background: #0f7a99; }
+.dg .gob-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.dg .gob-head strong { font-size: 1.1rem; line-height: 1.25; }
+.dg .gob-body { padding: 1rem 1.1rem; font-size: 0.92rem; line-height: 1.55; background: var(--surface); }
+.dg .gob-body p { margin: 0; }
+.dg .gob-body p + p { margin-top: 0.55rem; }
+.dg .gob-quien { color: var(--muted); }
+.dg .gob-fases { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.6rem; margin-top: 0.8rem; }
+.dg .gob-fase { padding: 0.7rem 0.85rem; background: var(--surface-2); border-radius: 10px; font-size: 0.88rem; }
+.dg .gob-fase b { display: block; margin-bottom: 0.15rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.dg .gob-flecha { align-self: center; font-size: 1.4rem; color: var(--accent); }
+
+/* Matriz DAFO */
+.dg .dafo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.dg .dafo-q {
+  padding: 0.9rem 1rem 0.6rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--q);
+  border-radius: 12px;
+}
+.dg .dafo-f { --q: var(--q-f); }
+.dg .dafo-d { --q: var(--q-d); }
+.dg .dafo-o { --q: var(--q-o); }
+.dg .dafo-a { --q: var(--q-a); }
+.dg .dafo-q h4 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; font-size: 1.05rem; }
+.dg .dafo-q h4 small { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.dg .dafo-q ul { margin-top: 0.7rem; }
+.dg .dafo-q li { position: relative; margin-bottom: 0.45rem; padding-left: 2.5rem; font-size: 0.88rem; line-height: 1.4; }
+.dg .dafo-q li b { position: absolute; left: 0; top: 0.05rem; font-size: 0.78rem; color: var(--q); }
+
+/* Línea de tiempo */
+.dg .tiempo { position: relative; }
+.dg .tiempo::before {
+  content: "";
+  position: absolute;
+  left: calc(3.4rem - 1.5px);
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--border);
+}
+.dg .tiempo > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.8rem 1fr;
+  gap: 1.6rem;
+  margin-bottom: 1.1rem;
+}
+.dg .tiempo > li::before {
+  content: "";
+  position: absolute;
+  left: calc(3.4rem - 8px);
+  top: 0.55rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+}
+.dg .t-year { padding-top: 0.4rem; text-align: right; font-weight: 700; font-size: 1.05rem; color: var(--brand); }
+.dg .t-cards { display: grid; gap: 0.5rem; padding-left: 0.4rem; }
+.dg .t-card { padding: 0.6rem 0.9rem; background: var(--surface-2); border-radius: 10px; font-size: 0.9rem; line-height: 1.45; }
+.dg .t-card strong { display: block; }
+.dg .t-card span { color: var(--muted); }
+.dg .t-badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--idea-bg);
+  color: var(--idea);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 600;
+}
+@media (prefers-color-scheme: dark) { .dg .t-year { color: var(--link); } }
+
+@media (max-width: 700px) {
+  .dg { padding: 1rem; }
+  .dg .ciclo { grid-template-columns: 1fr; }
+  .dg .ciclo li:not(:last-child)::after { content: "⌄"; right: auto; left: 50%; top: auto; bottom: -1.15rem; transform: translateX(-50%); width: auto; }
+  .dg .gob-nivel { grid-template-columns: 1fr; }
+  .dg .gob-fases { grid-template-columns: 1fr; }
+  .dg .gob-flecha { justify-self: center; transform: rotate(90deg); }
+  .dg .dafo { grid-template-columns: 1fr; }
+  .dg-svg .lbl, .dg-svg .hub-t { font-size: 24px; }
+}
 
 /* ── Pie ────────────────────────────────────────────────── */
 .site-footer {

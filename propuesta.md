@@ -15,6 +15,8 @@ Pendiente: los principios que orientan las decisiones de la propuesta.
 
 ## Gobernanza
 
+{% include diagramas/gobernanza.html %}
+
 Pendiente: modelo de gobernanza propuesto, marco de confianza y roles institucionales.
 
 ## Marco normativo
