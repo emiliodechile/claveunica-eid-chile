@@ -1,9 +1,4 @@
 ---
-layout: default
-title: Proyectos
-permalink: /proyectos/
+published: false
 ---
-
-# Proyectos
-
-Aquí puedes describir tus iniciativas o enlaces destacados. Al final de esta página los visitantes pueden dejar comentarios y reacciones.
+Página de la plantilla original; ya no se usa. Se puede borrar con `git rm proyectos.md`.

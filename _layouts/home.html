@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">Trabajo de Fin de Máster · Transformación Digital del Sector Público</p>
+      <h1>{{ page.title }}</h1>
+      <p class="hero-sub">{{ page.subtitle }}</p>
+      <p class="hero-lead">{{ page.lead }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ '/marco-conceptual/' | relative_url }}">Empezar el recorrido</a>
+        <a class="btn btn-ghost" href="{{ '/sobre/' | relative_url }}">Sobre el trabajo</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="{{ '/assets/img/hero.svg' | relative_url }}" alt="" width="520" height="420">
+    </div>
+  </div>
+</section>
+
+<section class="container section">
+  <div class="prose">
+    {{ content }}
+  </div>
+</section>
+
+<section class="container section">
+  <h2 class="section-title">Recorrido del trabajo</h2>
+  <div class="cards">
+    {% for item in site.data.navigation %}
+      {% if item.blurb %}
+      <a class="card" href="{{ item.url | relative_url }}">
+        <span class="card-tag">{{ item.tag }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.blurb }}</p>
+        <span class="card-link">Abrir <span aria-hidden="true">→</span></span>
+      </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>

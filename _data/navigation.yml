@@ -1,0 +1,27 @@
+# Menú principal y tarjetas de la portada.
+# Para agregar una sección: sumar un bloque con title, url, tag y blurb,
+# y crear el archivo .md con el mismo "permalink".
+- title: Marco conceptual
+  url: /marco-conceptual/
+  tag: "01"
+  blurb: Qué es la identidad digital, cómo se gestiona y por qué importa como infraestructura pública y fuente de valor público.
+
+- title: Diagnóstico
+  url: /diagnostico/
+  tag: "02"
+  blurb: Cómo funciona hoy el ecosistema chileno, qué dice la normativa y dónde están las brechas.
+
+- title: Propuesta
+  url: /propuesta/
+  tag: "03"
+  blurb: Principios de diseño y lineamientos de gobernanza y marco normativo para evolucionar el sistema.
+
+- title: Referencias
+  url: /referencias/
+  tag: Anexo
+  blurb: Normativa, estándares y marcos internacionales en los que se apoya el trabajo.
+
+- title: Sobre el trabajo
+  url: /sobre/
+  tag: Autoría
+  blurb: Ficha del trabajo, cómo citarlo y bajo qué licencia se comparte.

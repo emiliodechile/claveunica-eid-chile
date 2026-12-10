@@ -1,0 +1,20 @@
+{% comment %} Enlaces "Anterior / Siguiente" según el orden de _data/navigation.yml {% endcomment %}
+{% assign nav = site.data.navigation %}
+{% assign idx = nil %}
+{% for item in nav %}
+  {% if page.url contains item.url %}{% assign idx = forloop.index0 %}{% endif %}
+{% endfor %}
+{% if idx != nil %}
+  {% assign prev_i = idx | minus: 1 %}
+  {% assign next_i = idx | plus: 1 %}
+  <nav class="pager" aria-label="Navegación entre secciones">
+    {% if idx > 0 %}
+      {% assign prev = nav[prev_i] %}
+      <a class="pager-prev" href="{{ prev.url | relative_url }}"><span>Anterior</span>{{ prev.title }}</a>
+    {% else %}<span></span>{% endif %}
+    {% if next_i < nav.size %}
+      {% assign next = nav[next_i] %}
+      <a class="pager-next" href="{{ next.url | relative_url }}"><span>Siguiente</span>{{ next.title }}</a>
+    {% endif %}
+  </nav>
+{% endif %}

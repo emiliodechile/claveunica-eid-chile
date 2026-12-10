@@ -1,0 +1,13 @@
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+Gemfile.lock
+vendor/
+.bundle/
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store

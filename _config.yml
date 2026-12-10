@@ -1,4 +1,36 @@
-title: Mi Sitio Web
-description: Proyectos, notas y recursos
-baseurl: "emiliodechile.github.io"
-url: "https://github.io"
+# ─────────────────────────────────────────────────────────────
+#  Configuración general del sitio
+#  Después de editar este archivo hay que hacer commit + push.
+# ─────────────────────────────────────────────────────────────
+title: Identidad Digital en Chile
+tagline: Diagnóstico del servicio de autenticación ClaveÚnica y propuestas integrales
+description: >-
+  Sitio de difusión del Trabajo de Fin de Máster sobre el sistema de identidad
+  digital chileno y ClaveÚnica: diagnóstico del ecosistema y propuestas de
+  gobernanza, marco normativo y valor público.
+lang: es
+
+# Dirección pública del sitio (no cambiar salvo que se renombre el repositorio)
+url: "https://emiliodechile.github.io"
+baseurl: "/claveunica-eid-cl"
+repository_url: "https://github.com/emiliodechile/claveunica-eid-cl"
+
+author:
+  name: Emilio Muñoz Silva
+
+# Licencia que se muestra en el pie de página de todo el sitio
+license:
+  name: CC BY 4.0
+  url: https://creativecommons.org/licenses/by/4.0/deed.es
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
