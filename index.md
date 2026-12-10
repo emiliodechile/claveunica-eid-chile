@@ -2,16 +2,14 @@
 layout: default
 title: Transformación digital y gestión ágil en equipos modernos
 description: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Un vistazo práctico a cómo estructurar flujos de trabajo eficientes.
-image: https://unsplash.com
+image: https://www.shutterstock.com/image-vector/kanban-project-management-system-flat-600w-1255748305.jpg
 ---
 
 # Transformación digital y gestión ágil en equipos modernos
 
 *Publicado el 10 de diciembre de 2026 · 3 min de lectura*
 
-![Equipo colaborando en un espacio de trabajo digital](https://unsplash.com)
-
-![Equipo colaborando en un espacio de trabajo digital](https://unsplash.com)
+![Equipo colaborando en un espacio de trabajo digital](https://www.shutterstock.com/image-vector/kanban-project-management-system-flat-600w-1255748305.jpg)
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 
