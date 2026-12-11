@@ -152,6 +152,25 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav a:hover { background: var(--surface-2); color: var(--text); }
 .site-nav a.active { background: var(--brand); color: #fff; }
 
+.tema-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-left: 0.35rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.tema-toggle:hover { background: var(--surface-2); color: var(--text); border-color: var(--accent); }
+.tema-toggle .ico-sol { display: none; }
+[data-theme="dark"] .tema-toggle .ico-sol { display: block; }
+[data-theme="dark"] .tema-toggle .ico-luna { display: none; }
+
 /* ── Portada ────────────────────────────────────────────── */
 .hero {
   color: #fff;
@@ -545,7 +564,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 @media print {
-  .site-header, .site-footer, .pager, .skip-link { display: none; }
+  .site-header, .site-footer, .pager, .skip-link, .tema-toggle { display: none; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .prose { max-width: none; }
 }
