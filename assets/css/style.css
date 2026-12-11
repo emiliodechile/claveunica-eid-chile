@@ -1,51 +1,62 @@
 /* ─────────────────────────────────────────────────────────────
    Identidad Digital en Chile · estilos del sitio
-   Paleta: azul petróleo (marca) + celeste (acento). Modo claro/oscuro.
+   Paleta: azul marino (marca) + coral (acento). Modo claro/oscuro.
+   Para cambiar los colores del sitio, edita solo los bloques :root de abajo.
    ───────────────────────────────────────────────────────────── */
 
 :root {
   --bg: #fbfcfd;
   --surface: #ffffff;
-  --surface-2: #eef5f8;
-  --text: #17262e;
-  --muted: #51656f;
-  --border: #d6e2e8;
-  --brand: #0b5c73;
-  --brand-dark: #07465a;
-  --accent: #1f9bc6;
-  --link: #0b6a8a;
+  --surface-2: #edf3f9;
+  --text: #16232f;
+  --muted: #4f6275;
+  --border: #d5e0ea;
+  /* marca */
+  --brand: #164a7a;
+  --brand-dark: #0e2a47;
+  --brand-mid: #2b6cb0;
+  --accent: #ef6c57;          /* coral: bordes, puntos, detalles */
+  --accent-text: #c2452f;     /* coral con contraste suficiente para texto */
+  --link: #1a5a96;
   --idea: #b86e00;
   --idea-bg: #fff6e5;
-  --note-bg: #eaf5fa;
+  --note-bg: #e6eff8;
   --warn: #b3261e;
   --warn-bg: #fdeceb;
-  --shadow: 0 6px 24px rgba(11, 92, 115, 0.10);
+  --shadow: 0 6px 24px rgba(14, 42, 71, 0.10);
   --radius: 14px;
+  /* portada */
+  --hero-glow: rgba(239, 108, 87, 0.28);
+  --hero-eyebrow: #ffc2b6;
+  --hero-sub: #e6eef7;
+  --hero-lead: #d3e1f0;
+  --hero-btn-hover: #e6eef7;
   /* colores de la matriz DAFO */
   --q-f: #178a58;
   --q-d: #b86e00;
-  --q-o: #0b6a8a;
+  --q-o: #1a5a96;
   --q-a: #b3261e;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0c1519;
-    --surface: #12212a;
-    --surface-2: #172a35;
-    --text: #e6f0f4;
-    --muted: #9db3bd;
-    --border: #25404d;
-    --link: #6ccbea;
+    --bg: #0b1622;
+    --surface: #112133;
+    --surface-2: #13263a;
+    --text: #e6eef6;
+    --muted: #9db2c4;
+    --border: #243b52;
+    --accent-text: #ff9b8a;
+    --link: #7fb8ee;
     --idea: #f2b84b;
     --idea-bg: #2a2212;
-    --note-bg: #12303c;
+    --note-bg: #142b43;
     --warn: #ff8a80;
     --warn-bg: #321a19;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
     --q-f: #4cc790;
     --q-d: #f2b84b;
-    --q-o: #6ccbea;
+    --q-o: #7fb8ee;
     --q-a: #ff8a80;
   }
 }
@@ -144,8 +155,8 @@ a:hover { text-decoration-thickness: 2px; }
 .hero {
   color: #fff;
   background:
-    radial-gradient(1200px 500px at 85% -10%, rgba(31, 155, 198, 0.55), transparent 60%),
-    linear-gradient(135deg, #07465a 0%, #0b5c73 55%, #0f7a99 100%);
+    radial-gradient(1200px 500px at 85% -10%, var(--hero-glow), transparent 60%),
+    linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 55%, var(--brand-mid) 100%);
 }
 .hero-inner {
   display: grid;
@@ -155,7 +166,7 @@ a:hover { text-decoration-thickness: 2px; }
   padding-top: 4.5rem;
   padding-bottom: 4.5rem;
 }
-.hero .eyebrow { color: #bfe9f7; }
+.hero .eyebrow { color: var(--hero-eyebrow); }
 .hero h1 {
   margin: 0.4rem 0 0.6rem;
   font-size: clamp(2.2rem, 5vw, 3.4rem);
@@ -166,10 +177,10 @@ a:hover { text-decoration-thickness: 2px; }
   margin: 0 0 1rem;
   font-size: 1.25rem;
   line-height: 1.4;
-  color: #e3f6fc;
+  color: var(--hero-sub);
   font-weight: 500;
 }
-.hero-lead { margin: 0 0 1.75rem; max-width: 52ch; color: #d3eef7; }
+.hero-lead { margin: 0 0 1.75rem; max-width: 52ch; color: var(--hero-lead); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .hero-art img { display: block; width: 100%; height: auto; }
 
@@ -183,7 +194,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .btn:hover { transform: translateY(-1px); }
 .btn-primary { background: #fff; color: var(--brand-dark); }
-.btn-primary:hover { background: #e3f6fc; }
+.btn-primary:hover { background: var(--hero-btn-hover); }
 .btn-ghost { border: 2px solid rgba(255, 255, 255, 0.7); color: #fff; }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
 
@@ -232,7 +243,7 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .page { padding-top: 2.5rem; padding-bottom: 3rem; }
@@ -370,7 +381,7 @@ a:hover { text-decoration-thickness: 2px; }
   text-align: center;
   font-size: 1.6rem;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .dg .ciclo-n {
   display: inline-grid;
@@ -417,9 +428,9 @@ a:hover { text-decoration-thickness: 2px; }
   overflow: hidden;
 }
 .dg .gob-head { display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; padding: 1rem; color: #fff; }
-.dg .gob-estrategica .gob-head { background: #07465a; }
-.dg .gob-rectora .gob-head { background: #0b5c73; }
-.dg .gob-ejecutora .gob-head { background: #0f7a99; }
+.dg .gob-estrategica .gob-head { background: var(--brand-dark); }
+.dg .gob-rectora .gob-head { background: var(--brand); }
+.dg .gob-ejecutora .gob-head { background: var(--brand-mid); }
 .dg .gob-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
 .dg .gob-head strong { font-size: 1.1rem; line-height: 1.25; }
 .dg .gob-body { padding: 1rem 1.1rem; font-size: 0.92rem; line-height: 1.55; background: var(--surface); }
@@ -428,8 +439,8 @@ a:hover { text-decoration-thickness: 2px; }
 .dg .gob-quien { color: var(--muted); }
 .dg .gob-fases { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0.6rem; margin-top: 0.8rem; }
 .dg .gob-fase { padding: 0.7rem 0.85rem; background: var(--surface-2); border-radius: 10px; font-size: 0.88rem; }
-.dg .gob-fase b { display: block; margin-bottom: 0.15rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-.dg .gob-flecha { align-self: center; font-size: 1.4rem; color: var(--accent); }
+.dg .gob-fase b { display: block; margin-bottom: 0.15rem; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
+.dg .gob-flecha { align-self: center; font-size: 1.4rem; color: var(--accent-text); }
 
 /* Matriz DAFO */
 .dg .dafo { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
