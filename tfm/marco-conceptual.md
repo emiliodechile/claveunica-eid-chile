@@ -2,7 +2,9 @@
 layout: page
 title: Marco conceptual
 section: 01 · Fundamentos
-permalink: /marco-conceptual/
+permalink: /tfm/marco-conceptual/
+redirect_from:
+  - /marco-conceptual/
 description: Conceptos, modelos y marcos de referencia para entender la identidad digital y su rol como infraestructura pública.
 ---
 

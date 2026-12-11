@@ -568,3 +568,64 @@ a:hover { text-decoration-thickness: 2px; }
   body { background: #fff; color: #000; font-size: 11pt; }
   .prose { max-width: none; }
 }
+
+/* ── Submenú de cada camino ─────────────────────────────── */
+.subnav {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+.subnav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.25rem;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+.subnav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  transition: background 0.15s, color 0.15s;
+}
+.subnav a:hover { background: var(--surface); color: var(--text); }
+.subnav a.active { background: var(--surface); color: var(--brand); box-shadow: inset 0 0 0 1px var(--border); }
+[data-theme="dark"] .subnav a.active { color: var(--link); }
+.subnav .subnav-title {
+  margin-right: 0.5rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Los dos caminos en la portada ──────────────────────── */
+.caminos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.camino {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem 1.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--brand);
+  border-radius: var(--radius);
+}
+.camino:nth-child(2) { border-top-color: var(--accent); }
+.camino h3 { margin: 0.3rem 0 0; font-size: 1.35rem; line-height: 1.25; }
+.camino h3 a { color: var(--text); text-decoration: none; }
+.camino h3 a:hover { color: var(--link); }
+.camino p { margin: 0; color: var(--muted); line-height: 1.55; }
+.camino-lista { margin: 0.6rem 0 0.4rem; padding-left: 1.1rem; flex: 1; }
+.camino-lista li { margin: 0.2rem 0; }
+.camino-lista a { color: var(--link); }
+.camino-title { margin-top: 2.5rem; }
+
+@media (max-width: 820px) {
+  .caminos { grid-template-columns: 1fr; }
+}

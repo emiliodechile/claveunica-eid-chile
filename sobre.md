@@ -1,26 +1,16 @@
 ---
 layout: page
-title: Sobre el trabajo
+title: Sobre el autor
 section: Autoría
 permalink: /sobre/
-description: Ficha del trabajo, cómo citarlo y bajo qué licencia se comparte.
+description: Quién escribe este sitio y bajo qué licencia se comparte.
 ---
 
-## Ficha del trabajo
+## Quién soy
 
-| Dato | Detalle |
-|---|---|
-| **Título** | Identidad Digital en Chile: Diagnóstico del Servicio de Autenticación ClaveÚnica y Propuestas Integrales |
-| **Autor** | Emilio Roberto Muñoz Silva |
-| **Director** | Ignacio García Peredo |
-| **Programa** | Máster Universitario en Transformación Digital del Sector Público |
-| **Universidad** | Universidad Internacional de La Rioja (UNIR) |
-| **Año** | 2026 |
+Soy Emilio Muñoz Silva. Entre 2019 y 2021 fui Product Owner de ClaveÚnica en la ex División de Gobierno Digital de Chile. Desde entonces he participado como asesor en mesas de trabajo sobre identidad digital y he seguido aprendiendo del tema por gusto propio.
 
-## Cómo citar
-
-> Muñoz Silva, E. R. (2026). *Identidad Digital en Chile: Diagnóstico del Servicio de Autenticación ClaveÚnica y Propuestas Integrales* [Trabajo de Fin de Máster, Universidad Internacional de La Rioja].
-{: .callout .nota}
+Los datos y la forma de citar el Trabajo de Fin de Máster están en la [ficha del trabajo]({{ '/tfm/ficha/' | relative_url }}).
 
 ## Licencia
 

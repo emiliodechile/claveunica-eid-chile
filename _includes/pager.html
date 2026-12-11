@@ -1,20 +1,28 @@
-{% comment %} Enlaces "Anterior / Siguiente" según el orden de _data/navigation.yml {% endcomment %}
-{% assign nav = site.data.navigation %}
-{% assign idx = nil %}
-{% for item in nav %}
-  {% if page.url contains item.url %}{% assign idx = forloop.index0 %}{% endif %}
+{% comment %} Enlaces "Anterior / Siguiente" dentro del camino actual, según el orden de _data/navigation.yml {% endcomment %}
+{% assign camino = nil %}
+{% for c in site.data.navigation.caminos %}
+  {% if page.url contains c.url %}{% assign camino = c %}{% endif %}
 {% endfor %}
-{% if idx != nil %}
-  {% assign prev_i = idx | minus: 1 %}
-  {% assign next_i = idx | plus: 1 %}
-  <nav class="pager" aria-label="Navegación entre secciones">
-    {% if idx > 0 %}
-      {% assign prev = nav[prev_i] %}
-      <a class="pager-prev" href="{{ prev.url | relative_url }}"><span>Anterior</span>{{ prev.title }}</a>
-    {% else %}<span></span>{% endif %}
-    {% if next_i < nav.size %}
-      {% assign next = nav[next_i] %}
-      <a class="pager-next" href="{{ next.url | relative_url }}"><span>Siguiente</span>{{ next.title }}</a>
-    {% endif %}
-  </nav>
+{% if camino %}
+  {% assign paginas = camino.paginas %}
+  {% assign idx = -1 %}
+  {% for p in paginas %}
+    {% if page.url contains p.url %}{% assign idx = forloop.index0 %}{% endif %}
+  {% endfor %}
+  {% if idx > -1 %}
+    {% assign prev_i = idx | minus: 1 %}
+    {% assign next_i = idx | plus: 1 %}
+    <nav class="pager" aria-label="Navegación dentro de {{ camino.title }}">
+      {% if idx > 0 %}
+        {% assign prev = paginas[prev_i] %}
+        <a class="pager-prev" href="{{ prev.url | relative_url }}"><span>Anterior</span>{{ prev.title }}</a>
+      {% else %}
+        <a class="pager-prev" href="{{ camino.url | relative_url }}"><span>Inicio del camino</span>{{ camino.title }}</a>
+      {% endif %}
+      {% if next_i < paginas.size %}
+        {% assign next = paginas[next_i] %}
+        <a class="pager-next" href="{{ next.url | relative_url }}"><span>Siguiente</span>{{ next.title }}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
 {% endif %}

@@ -6,10 +6,10 @@ lead: Un recorrido navegable por el diagnóstico del ecosistema de identidad dig
 
 ## Hola
 
-Soy Emilio Muñoz Silva, entre 2019 y 2021 trabajé como Product Owner de ClaveÚnica en la ex División de Gobierno Digital de Chile. Una experiencia intensa que reafirmó mi cariño por el servicio público y por el uso de la tecnología en favor de las personas.  
+Soy Emilio Muñoz Silva. Entre 2019 y 2021 trabajé como Product Owner de ClaveÚnica en la ex División de Gobierno Digital de Chile, una experiencia intensa que reafirmó mi cariño por el servicio público y por el uso de la tecnología en favor de las personas.
 
- Este sitio presenta, de forma abierta y por partes, el análisis y las propuestas de mi Trabajo de Fin de Máster (TFM) sobre ClaveÚnica y la identidad digital en Chile, realizado para la Universidad Internacional de la Rioja de España (UNIR) y en complemento otras ideas y recomendaciones nuevas o presentadas. En fin, es el volcado de la experiencia de varios años como asesor en mesas de trabajo y de aprendizaje por gusto propio.
- 
- Por supuesto, las iniciativas expresadas no pretenden ser la fuente de la verdad, buscan entregar una visión integrada  el servicio de identidad digital para su desarrollo en base a principios y salvaguardas que la tecnología nos exige actualmente.
+Este sitio presenta, de forma abierta y por partes, el análisis y las propuestas de mi Trabajo de Fin de Máster (TFM) sobre ClaveÚnica y la identidad digital en Chile, realizado para la Universidad Internacional de La Rioja (UNIR), y complementa con otras ideas y recomendaciones nuevas o ya presentadas. En fin, es el volcado de la experiencia de varios años como asesor en mesas de trabajo y de aprendizaje por gusto propio.
 
-El trabajo sigue una secuencia de tres pasos: primero se entienden los conceptos y marcos de referencia, luego se diagnostica la situación actual del sistema chileno y, finalmente, se presentan las propuestas de evolución. Puedes leer las secciones en orden o entrar directamente por la que más te interese.
+Por supuesto, las iniciativas expresadas no pretenden ser la fuente de la verdad: buscan entregar una visión integrada del servicio de identidad digital para su desarrollo, en base a principios y salvaguardas que la tecnología nos exige actualmente.
+
+Puedes recorrer el sitio por dos caminos: el trabajo académico (el TFM) o mis aportes y participación en otras instancias. Cada pieza indica a qué trabajo corresponde, para que siempre sepas qué estás leyendo.

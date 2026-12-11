@@ -2,7 +2,9 @@
 layout: page
 title: Propuesta
 section: 03 · Hacia dónde evolucionar
-permalink: /propuesta/
+permalink: /tfm/propuesta/
+redirect_from:
+  - /propuesta/
 description: Principios de diseño y lineamientos para evolucionar el sistema de identidad digital chileno.
 ---
 

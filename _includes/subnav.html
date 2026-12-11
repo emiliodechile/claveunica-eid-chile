@@ -1,0 +1,15 @@
+{% comment %} Submenú del camino en el que está la página actual {% endcomment %}
+{% assign camino = nil %}
+{% for c in site.data.navigation.caminos %}
+  {% if page.url contains c.url %}{% assign camino = c %}{% endif %}
+{% endfor %}
+{% if camino %}
+  <nav class="subnav" aria-label="{{ camino.title }}">
+    <div class="container subnav-inner">
+      <a class="subnav-title{% if page.url == camino.url %} active{% endif %}" href="{{ camino.url | relative_url }}">{{ camino.title }}</a>
+      {% for p in camino.paginas %}
+        <a href="{{ p.url | relative_url }}"{% if page.url contains p.url %} class="active" aria-current="page"{% endif %}>{{ p.title }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+{% endif %}

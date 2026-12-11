@@ -6,11 +6,11 @@ layout: default
     <div class="hero-text">
       <p class="eyebrow">Diagnóstico y propuestas integrales</p>
       <h1>{{ page.title }}</h1>
-      <p class="hero-sub">{{ page.subtitle }}</p>
+      {% if page.subtitle %}<p class="hero-sub">{{ page.subtitle }}</p>{% endif %}
       <p class="hero-lead">{{ page.lead }}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="{{ '/marco-conceptual/' | relative_url }}">Empezar el recorrido</a>
-        <a class="btn btn-ghost" href="{{ '/sobre/' | relative_url }}">Sobre el trabajo</a>
+        <a class="btn btn-primary" href="{{ '/tfm/' | relative_url }}">Leer el trabajo (TFM)</a>
+        <a class="btn btn-ghost" href="{{ '/aportes/' | relative_url }}">Aportes y participación</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -26,17 +26,20 @@ layout: default
 </section>
 
 <section class="container section">
-  <h2 class="section-title">Recorrido del trabajo</h2>
-  <div class="cards">
-    {% for item in site.data.navigation %}
-      {% if item.blurb %}
-      <a class="card" href="{{ item.url | relative_url }}">
-        <span class="card-tag">{{ item.tag }}</span>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.blurb }}</p>
-        <span class="card-link">Abrir <span aria-hidden="true">→</span></span>
-      </a>
-      {% endif %}
+  <h2 class="section-title">Dos caminos para recorrer el sitio</h2>
+  <div class="caminos">
+    {% for c in site.data.navigation.caminos %}
+      <div class="camino">
+        <span class="card-tag">{{ c.tag }}</span>
+        <h3><a href="{{ c.url | relative_url }}">{{ c.title }}</a></h3>
+        <p>{{ c.blurb }}</p>
+        <ul class="camino-lista">
+          {% for p in c.paginas %}
+            <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>
+          {% endfor %}
+        </ul>
+        <a class="card-link" href="{{ c.url | relative_url }}">Entrar <span aria-hidden="true">→</span></a>
+      </div>
     {% endfor %}
   </div>
 </section>

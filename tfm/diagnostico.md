@@ -2,7 +2,9 @@
 layout: page
 title: Diagnóstico
 section: 02 · Situación actual
-permalink: /diagnostico/
+permalink: /tfm/diagnostico/
+redirect_from:
+  - /diagnostico/
 description: Cómo funciona hoy el ecosistema de identidad digital en Chile, qué regula su funcionamiento y dónde están sus brechas.
 ---
 

@@ -1,27 +1,50 @@
-# Menú principal y tarjetas de la portada.
-# Para agregar una sección: sumar un bloque con title, url, tag y blurb,
-# y crear el archivo .md con el mismo "permalink".
-- title: Marco conceptual
-  url: /marco-conceptual/
-  tag: "01"
-  blurb: Qué es la identidad digital, cómo se gestiona y por qué importa como infraestructura pública y fuente de valor público.
+# Estructura del sitio: dos caminos y una página común.
+# - "caminos" arma el menú, la portada, el submenú y los enlaces Anterior/Siguiente.
+# - Para agregar una página a un camino: sumar un bloque en su lista "paginas"
+#   y crear el archivo .md con el mismo "permalink".
+caminos:
+  - id: tfm
+    title: El trabajo (TFM)
+    url: /tfm/
+    tag: Camino 1
+    blurb: Resumen didáctico de mi Trabajo de Fin de Máster sobre ClaveÚnica y la identidad digital en Chile, sección por sección.
+    paginas:
+      - title: Marco conceptual
+        url: /tfm/marco-conceptual/
+        tag: "01"
+        blurb: Qué es la identidad digital, cómo se gestiona y por qué importa como infraestructura pública y fuente de valor público.
+      - title: Diagnóstico
+        url: /tfm/diagnostico/
+        tag: "02"
+        blurb: Cómo funciona hoy el ecosistema chileno, qué dice la normativa y dónde están las brechas.
+      - title: Propuesta
+        url: /tfm/propuesta/
+        tag: "03"
+        blurb: Principios de diseño y lineamientos de gobernanza y marco normativo para evolucionar el sistema.
+      - title: Referencias
+        url: /tfm/referencias/
+        tag: Anexo
+        blurb: Normativa, estándares y marcos internacionales en los que se apoya el trabajo.
+      - title: Ficha y cómo citar
+        url: /tfm/ficha/
+        tag: Ficha
+        blurb: Datos del trabajo depositado en UNIR y la forma de citarlo.
+  - id: aportes
+    title: Aportes y participación
+    url: /aportes/
+    tag: Camino 2
+    blurb: Otras ideas propias sobre identidad digital, fuera del trabajo académico.
+    paginas:
+      - title: Mesa de identidad digital 2024
+        url: /aportes/mesa-identidad-2024/
+        tag: Mesa 2024
+        blurb: Aportes de mi participación en la mesa de identidad digital durante 2024.
+      - title: Informe sobre ClaveÚnica
+        url: /aportes/informe-claveunica/
+        tag: Informe
+        blurb: Informe que entregué sobre ClaveÚnica después de salir de Gobierno Digital.
 
-- title: Diagnóstico
-  url: /diagnostico/
-  tag: "02"
-  blurb: Cómo funciona hoy el ecosistema chileno, qué dice la normativa y dónde están las brechas.
-
-- title: Propuesta
-  url: /propuesta/
-  tag: "03"
-  blurb: Principios de diseño y lineamientos de gobernanza y marco normativo para evolucionar el sistema.
-
-- title: Referencias
-  url: /referencias/
-  tag: Anexo
-  blurb: Normativa, estándares y marcos internacionales en los que se apoya el trabajo.
-
-- title: Sobre el trabajo
-  url: /sobre/
-  tag: Autoría
-  blurb: Ficha del trabajo, cómo citarlo y bajo qué licencia se comparte.
+# Páginas comunes (aparecen al final del menú superior)
+sitio:
+  - title: Sobre el autor
+    url: /sobre/

@@ -2,7 +2,9 @@
 layout: page
 title: Referencias
 section: Anexo
-permalink: /referencias/
+permalink: /tfm/referencias/
+redirect_from:
+  - /referencias/
 description: Normativa, estándares y marcos internacionales en los que se apoya el trabajo.
 ---
 
